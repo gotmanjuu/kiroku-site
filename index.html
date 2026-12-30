@@ -103,12 +103,12 @@
 
   /* 画面 */
   .shots { background: var(--g0); }
-  .gallery { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 28px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; max-width: 900px; margin: 28px auto 0; }
   .gallery figure { margin: 0; }
   .gallery img { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 8px 20px rgba(23,51,15,.08); background: #fff; }
   .gallery figcaption { font-size: 14px; color: var(--mut); text-align: center; margin-top: 8px; line-height: 1.5; }
   @media (max-width: 860px) {
-    .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-right: -20px; padding-right: 20px; }
+    .gallery { display: flex; max-width: none; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-right: -20px; padding-right: 20px; }
     .gallery figure { flex: 0 0 62%; scroll-snap-align: start; }
   }
   .note-s { font-size: 13px; color: var(--mut); margin-top: 10px; }
@@ -258,13 +258,14 @@
   <div class="wrap">
     <div class="eyebrow">画面</div>
     <h2 class="sec-title">大きなボタンで、片手で操作</h2>
-    <p class="lead">「記録を追加」と「クリア」はキーボードの上にも出るので、スクロールせずに押せます。</p>
+    <p class="lead">「記録を追加」と「入力を消去」はキーボードの上にも出るので、スクロールせずに押せます。</p>
     <div class="gallery">
       <figure><img src="img/app_home.webp" alt="ホーム画面。案件と調査エリアの一覧" width="540" height="959" loading="lazy"><figcaption>案件と調査エリア</figcaption></figure>
       <figure><img src="img/app_input.webp" alt="入力タブ。胸高直径と樹高の入力欄と候補ボタン" width="540" height="959" loading="lazy"><figcaption>入力（胸高直径と樹高）</figcaption></figure>
       <figure><img src="img/app_harvest_card.webp" alt="伐採タブのカード表示" width="540" height="959" loading="lazy"><figcaption>伐採（1 本ずつカード）</figcaption></figure>
       <figure><img src="img/app_drug.webp" alt="薬剤タブ。集積ごとの使用薬剤量" width="540" height="959" loading="lazy"><figcaption>薬剤（集積ごと）</figcaption></figure>
       <figure><img src="img/app_report.webp" alt="集計レポート" width="540" height="959" loading="lazy"><figcaption>集計レポート</figcaption></figure>
+      <figure><img src="img/app_map.webp" alt="地図タブ。調査木の位置に調査№のピン" width="540" height="959" loading="lazy"><figcaption>地図（調査№入り）</figcaption></figure>
     </div>
     <p class="note-s">画面の内容は説明用の架空のデータです。</p>
   </div>
