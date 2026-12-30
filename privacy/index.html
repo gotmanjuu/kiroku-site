@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>木録 プライバシーポリシー</title>
+<style>
+/* VOICE: formal, plain — a well-set memo
+   IDEA: a printed policy sheet handed out with field equipment
+   PICTURE: none; the table of permissions is the one structured element
+   COLOUR and TYPE: black on white, forest green #23561a for the rule and headings only; Noto Sans JP
+   LAYOUT: one calm column, max 720px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111511);--ink:light-dark(#151a14,#e8ede6);--mut:light-dark(#4d574a,#a9b3a5);--acc:light-dark(#23561a,#9fd47e);--line:light-dark(#d9e0d5,#2c352a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px) 64px}
+header{border-top:6px solid var(--acc);padding-top:20px;margin-bottom:36px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+.meta{color:var(--mut);font-size:14px;margin:0}
+h2{font-size:19px;color:var(--acc);margin:36px 0 8px;line-height:1.4}
+p,li{margin:0 0 10px}
+ul{padding-left:1.3em;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 12px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600}
+.mail{font-weight:600;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:600px){table{font-size:14px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>木録 プライバシーポリシー</h1>
+<p class="meta">対象アプリ: 木録（旧称: 森林調査記録 / com.goma.forest）<br>開発者: GodManjuu<br>最終更新日: 2026年12月23日</p>
+</header>
+
+<p>このページは、Android アプリ「木録（きろく）」（以下「本アプリ」）が利用者の情報をどのように取り扱うかを説明するものです。</p>
+
+<h2>1. 取得する情報</h2>
+<p>本アプリは、利用者の操作に応じて次の情報を端末内で取得します。</p>
+<ul>
+<li><strong>位置情報（正確な位置・おおよその位置）</strong>: 立木や地点の位置の記録、地図上での現在地の表示、記録した調査木への誘導に使います。位置の記録は任意です。位置情報は、本アプリの画面を表示している間に取得します。例外は「調査木への誘導」で、利用者が誘導を始めてから終えるまでの間は、画面を消したり、ほかのアプリに切り替えたりしても取得を続けます。その間は通知を表示します（通知を許可していない場合は表示されないことがあります）。誘導は通知やアプリの画面からいつでも終了できます。それ以外のときに、バックグラウンドで位置情報を取得することはありません。</li>
+<li><strong>写真</strong>: 利用者が「周りを撮影」で撮影した、地点・調査木・集積の周りの写真と、撮影したときの向き・位置・日時の情報。カメラは、この撮影の画面を開いている間だけ使います。</li>
+<li><strong>外部の GNSS 受信機の測位</strong>: 利用者が設定で Bluetooth の受信機を使うようにした場合に、受信機から受け取る位置の情報。使い方は上の位置情報と同じです。</li>
+<li><strong>利用者が入力した調査データ</strong>: 調査№、樹種、胸高直径、樹高、備考など。</li>
+<li><strong>利用者が読み込んだファイル</strong>: 森林計画図などの地図データ、バックアップファイル。</li>
+</ul>
+
+<h2>2. 情報の保存と送信</h2>
+<ul>
+<li>上記の情報は<strong>利用者の端末内に保存</strong>され、本アプリが開発者や第三者のサーバーへ送信することはありません。</li>
+<li>端末で Android のバックアップ機能を有効にしている場合は、Android の機能により、本アプリのデータが利用者自身の Google アカウントのバックアップに保存されたり、機種変更のときに新しい端末へ移されたりすることがあります。開発者がこのバックアップを見ることはできません。保存したくない場合は、端末の設定でバックアップを無効にできます。</li>
+<li>本アプリには、アカウント登録・広告・アクセス解析の機能はありません。</li>
+<li>利用者が「共有」「送る」「近くの端末へ送信」などを操作した場合に限り、利用者が選んだ相手やアプリへデータが渡されます。近くの端末への送信（Google Nearby Connections）は、Bluetooth・Wi-Fi による端末どうしの直接通信です。</li>
+</ul>
+
+<h2>3. インターネット通信</h2>
+<p>本アプリがインターネットに接続するのは、地図の背景（国土地理院の地図タイル等）・森林の区域（林野庁の地図タイル等）の表示とダウンロード、国有林データ（国土数値情報）のダウンロードのときだけです。このとき、表示・ダウンロードする範囲の地図データの取得要求（および通信に必要なIPアドレス等の情報）が地図の提供元に送られますが、利用者の調査データ・写真・位置の記録は送信しません。</p>
+<p>このほか、Google Play からインストールした場合は、端末の Google Play ストアを通じて、新しいバージョンがあるかを1日1回程度と、アプリを開いたときに確認します。この確認で、調査データ・写真・位置の記録を渡すことはありません。</p>
+<p>誘導の読み上げに端末の音声合成を使う場合は、読み上げる文を端末の音声合成アプリ（Google 音声サービスなど）に渡します。音声合成アプリでの取り扱いは、そのアプリの提供元の方針によります。</p>
+
+<h2>4. 権限の利用目的</h2>
+<table>
+<thead><tr><th>権限</th><th>目的</th></tr></thead>
+<tbody>
+<tr><td>位置情報</td><td>立木や地点の位置の記録、地図での現在地の表示、調査木への誘導</td></tr>
+<tr><td>カメラ</td><td>地点・調査木・集積の周りの写真の撮影</td></tr>
+<tr><td>通知</td><td>誘導中の案内の表示、新しいバージョンのお知らせ</td></tr>
+<tr><td>フォアグラウンド サービス・スリープの防止</td><td>誘導中に、画面を消しても案内を続けるため</td></tr>
+<tr><td>Bluetooth・Wi-Fi・付近のデバイス</td><td>近くの端末とのデータの直接受け渡し、外部の GNSS 受信機との接続</td></tr>
+<tr><td>インターネット</td><td>地図データの表示・ダウンロード</td></tr>
+<tr><td>バイブレーション</td><td>操作時や誘導中の振動によるお知らせ</td></tr>
+</tbody>
+</table>
+
+<h2>5. データの削除</h2>
+<p>本アプリのデータは端末内にあるため、アプリ内での削除、端末の設定での「データを削除」、またはアプリのアンインストールで消去できます。利用者が書き出したファイル、ほかの相手に渡したデータ、Google アカウントに保存されたバックアップは、それぞれの保存先で削除してください。開発者の手元に利用者のデータはありません。</p>
+
+<h2>6. 子どもの利用</h2>
+<p>本アプリは森林調査の業務向けであり、子どもを対象としていません。</p>
+
+<h2>7. お問い合わせ</h2>
+<p>本ポリシーに関するお問い合わせは、次のメールアドレスまでお願いします。</p>
+<p class="mail">gotou971016@gmail.com</p>
+
+<h2>8. 改定</h2>
+<p>本ポリシーを改定した場合は、このページで公開し、最終更新日を更新します。</p>
+
+<footer>木録（きろく）<br>開発者: GodManjuu</footer>
+</main>
+</body>
+</html>
