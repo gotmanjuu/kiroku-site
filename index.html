@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>木録（きろく） ｜ 毎木調査の記録と、材積・薬剤量の自動計算</title>
-<meta name="description" content="ナラ枯れ・マツ枯れの燻蒸駆除や枯損木伐倒の現場で、立木の毎木データを記録し、材積・薬剤量・被覆資材量を自動で計算する Android アプリ。圏外でも動き、データは端末の中だけ。無料・広告なし。">
+<title>morinote（もりのて） ｜ 毎木調査アプリ「木録」と林業の道具</title>
+<meta name="description" content="morinote（もりのて）は、林業の現場で使うアプリとツールを作っています。「木録（きろく）」は、ナラ枯れ・マツ枯れの燻蒸駆除や枯損木伐倒の現場で、立木の毎木データを記録し、材積・薬剤量・被覆資材量を自動で計算する Android アプリ。圏外でも動き、データは端末の中だけ。無料・広告なし。">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="morinote studio">
+<meta property="og:site_name" content="morinote">
 <link rel="canonical" href="https://morinote-studio.jp/">
-<meta property="og:title" content="木録（きろく） ｜ 毎木調査の記録と、材積・薬剤量の自動計算">
+<meta property="og:title" content="morinote（もりのて） ｜ 毎木調査アプリ「木録」と林業の道具">
 <meta property="og:description" content="燻蒸駆除・枯損木伐倒の毎木調査を、圏外の現場でも片手で。材積・薬剤量を自動計算する無料の Android アプリ。">
 <meta property="og:url" content="https://morinote-studio.jp/">
 <meta property="og:image" content="https://morinote-studio.jp/img/ogp.png">
@@ -46,7 +46,7 @@
   .top nav { margin-left: auto; display: flex; gap: 4px; }
   .top nav a { text-decoration: none; color: var(--ink); font-size: 14px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
   .top nav a:hover { background: var(--g1); }
-  @media (max-width: 760px) { .top nav a:not(.nav-cta) { display: none; } .brand small { display: none; } }
+  @media (max-width: 860px) { .top nav a:not(.nav-cta) { display: none; } }
 
   /* ボタン */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 24px; border-radius: 999px;
@@ -60,11 +60,28 @@
   .nav-cta { background: var(--g7); color: #fff !important; }
   .nav-cta:hover { background: var(--g8) !important; }
 
-  /* ファーストビュー */
+  /* 屋号（morinote）の紹介と商品の一覧 */
+  .maker { padding: 40px 0 36px; }
+  .maker h1 { font-size: clamp(32px, 5vw, 46px); letter-spacing: .01em; }
+  .maker h1 small { font-size: 16px; font-weight: 600; color: var(--mut); letter-spacing: .08em; margin-left: 12px; }
+  .maker .tag { font-size: clamp(18px, 2.6vw, 22px); font-weight: 700; color: var(--g7); margin: 8px 0 6px; }
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+  .item { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; text-decoration: none; color: var(--ink); background: #fff; }
+  .item:hover { background: var(--g0); border-color: var(--g5); }
+  .item .ic { flex: none; width: 48px; height: 48px; border-radius: 11px; background: var(--g1); color: var(--g7); display: grid; place-items: center; }
+  .item svg { width: 26px; height: 26px; }
+  .item b { display: block; font-size: 17px; line-height: 1.5; }
+  .item span span { display: block; font-size: 14px; color: var(--mut); line-height: 1.5; }
+  @media (max-width: 760px) { .items { grid-template-columns: 1fr; } }
+
+  /* 木録のファーストビュー */
   .hero { background: linear-gradient(160deg, var(--g0) 0%, var(--g1) 55%, var(--g2) 100%); padding: 56px 0 0; overflow: hidden; }
   .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: end; }
-  .hero h1 { font-size: clamp(30px, 5.2vw, 50px); letter-spacing: .01em; margin-bottom: 18px; }
-  .hero h1 span { color: var(--g7); }
+  .hero h2 { font-size: clamp(30px, 5.2vw, 50px); letter-spacing: .01em; margin-bottom: 18px; }
+  .hero h2 span { color: var(--g7); }
+  .product { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 24px; font-weight: 700; line-height: 1.3; }
+  .product img { width: 52px; height: 52px; border-radius: 12px; }
+  .product small { display: block; font-size: 13px; font-weight: 600; color: var(--mut); }
   .hero .lead { font-size: 17px; color: #3e4a39; margin-bottom: 26px; }
   .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
   .hero .facts { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--mut); font-size: 14px; padding-bottom: 56px; margin: 0; list-style: none; padding-left: 0; }
@@ -174,8 +191,9 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/icon-192.png" alt="" width="34" height="34">木録 <small>きろく</small></a>
+    <a class="brand" href="#">morinote <small>もりのて</small></a>
     <nav>
+      <a href="#kiroku">木録</a>
       <a href="#features">できること</a>
       <a href="#screens">画面</a>
       <a href="#tools">パソコン用ツール</a>
@@ -187,11 +205,23 @@
 </header>
 
 <main>
-<section class="hero">
+<section class="maker">
+  <div class="wrap">
+    <h1>morinote<small>もりのて</small></h1>
+    <p class="tag">森のノートであり、森の手でもある。</p>
+    <p class="lead">morinote は、林業の現場で使うアプリとツールを作っています。名前には「森ノート」と「森の手」の 2 つの意味をこめました。</p>
+    <div class="items">
+      <a class="item" href="#kiroku"><img src="img/icon-192.png" alt="" width="48" height="48" style="border-radius:11px"><span><b>木録（きろく）</b><span>毎木調査の記録と自動計算の Android アプリ。無料</span></span></a>
+      <a class="item" href="#tools"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span><b>パソコン用ツール</b><span>提出用の帳票と位置図を作る Windows のツール。販売準備中</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="hero" id="kiroku">
   <div class="wrap">
     <div>
-      <div class="eyebrow">ナラ枯れ・マツ枯れ対策の現場へ</div>
-      <h1>毎木調査を、<br><span>その場で記録・計算。</span></h1>
+      <div class="product"><img src="img/icon-192.png" alt="" width="52" height="52"><span>木録（きろく）<small>ナラ枯れ・マツ枯れ対策の現場へ</small></span></div>
+      <h2>毎木調査を、<br><span>その場で記録・計算。</span></h2>
       <p class="lead">「木録（きろく）」は、燻蒸駆除や枯損木伐倒の現場で立木の毎木データを記録し、材積・薬剤量・被覆資材量を自動で計算する Android アプリです。圏外の山の中でも、手袋をしたまま片手で使えます。記録するだけの入門ツールではなく、提出書類まで仕事が終わる道具を目指して、現場管理をしている開発者自身が作りました。</p>
       <div class="cta">
         <a class="btn primary" data-link="play" href="#">
@@ -388,7 +418,7 @@
 
 <footer>
   <div class="wrap">
-    <p>© morinote studio（もりノート スタジオ）<br>木録（旧称: 森林調査記録）</p>
+    <p>© morinote（もりのて）<br>木録は morinote のアプリです（旧称: 森林調査記録）</p>
     <p><a href="manual/">使い方</a>　<a href="privacy/">プライバシーポリシー</a></p>
     <p>地図：国土地理院（地理院タイル）を加工して作成　／　Google Play は Google LLC の商標です。</p>
   </div>
