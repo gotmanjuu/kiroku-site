@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://morinote-studio.jp/img/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f6b22">
-<link rel="icon" href="img/favicon-64.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/morinote-64.png">
+<link rel="apple-touch-icon" href="img/morinote-180.png">
 <style>
   /* 外部のフォント・解析・CDN は使わない（アプリと同じく、余計な通信をしない） */
   :root {
@@ -64,7 +64,8 @@
   .maker { padding: 40px 0 36px; }
   .maker h1 { font-size: clamp(32px, 5vw, 46px); letter-spacing: .01em; }
   .maker h1 small { font-size: 16px; font-weight: 600; color: var(--mut); letter-spacing: .08em; margin-left: 12px; }
-  .maker .tag { font-size: clamp(18px, 2.6vw, 22px); font-weight: 700; color: var(--g7); margin: 8px 0 6px; }
+  .maker .name { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .maker .name img { width: 64px; height: 64px; border-radius: 15px; }
   .items { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
   .item { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; text-decoration: none; color: var(--ink); background: #fff; }
   .item:hover { background: var(--g0); border-color: var(--g5); }
@@ -191,7 +192,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">morinote <small>もりのて</small></a>
+    <a class="brand" href="#"><img src="img/morinote-192.png" alt="" width="34" height="34">morinote <small>もりのて</small></a>
     <nav>
       <a href="#kiroku">木録</a>
       <a href="#features">できること</a>
@@ -207,9 +208,8 @@
 <main>
 <section class="maker">
   <div class="wrap">
-    <h1>morinote<small>もりのて</small></h1>
-    <p class="tag">森のノートであり、森の手でもある。</p>
-    <p class="lead">morinote は、林業の現場で使うアプリとツールを作っています。名前には「森ノート」と「森の手」の 2 つの意味をこめました。</p>
+    <div class="name"><img src="img/morinote-192.png" alt="" width="64" height="64"><h1>morinote<small>もりのて</small></h1></div>
+    <p class="lead">morinote は、林業の現場で使うアプリとツールを作っています。</p>
     <div class="items">
       <a class="item" href="#kiroku"><img src="img/icon-192.png" alt="" width="48" height="48" style="border-radius:11px"><span><b>木録（きろく）</b><span>毎木調査の記録と自動計算の Android アプリ。無料</span></span></a>
       <a class="item" href="#tools"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span><b>パソコン用ツール</b><span>提出用の帳票と位置図を作る Windows のツール。販売準備中</span></span></a>
