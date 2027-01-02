@@ -12,58 +12,66 @@
 <meta property="og:url" content="https://morinote-studio.jp/manual/">
 <meta property="og:image" content="https://morinote-studio.jp/img/ogp.png">
 <link rel="canonical" href="https://morinote-studio.jp/manual/">
-<meta name="theme-color" content="#2f6b22">
+<meta name="theme-color" content="#0b4d3a">
 <link rel="icon" href="../img/morinote-64.png?v=2">
 <link rel="apple-touch-icon" href="../img/morinote-180.png?v=2">
 <!-- PDF（kiroku-manual.pdf）は、このページから作る: node docs/manual/src/build.js web -->
 <style>
-  :root { --g9:#17330f; --g8:#23561a; --g7:#2f6b22; --g2:#d6ead0; --g1:#eef6eb; --g0:#f7fbf5; --ink:#1a2217; --mut:#55604f; --line:#dbe3d6; --warm:#fff6e6; }
+  /* 色と字は、トップページ（../index.html）と同じ。見出しの字は ../fonts/（make_fonts.py） */
+  @font-face { font-family: "Klee Page"; src: url("../fonts/klee-page.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  :root { --cover:#0b4d3a; --cover-d:#08392b; --lime:#b8d935; --page:#f4f8f6; --rule:#c3d9d2; --ink:#14241d; --mut:#4b5d54;
+          --hand: "Klee Page","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { margin: 0; color: var(--ink); background: #fff; line-height: 1.85; font-size: 17px;
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; color: var(--ink); background: #fff; line-height: 1.85; font-size: 17px; overflow-x: clip;
          font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif; }
   img { max-width: 100%; height: auto; display: block; }
-  a { color: var(--g7); }
-  h1, h2, h3 { line-height: 1.4; text-wrap: balance; word-break: auto-phrase; }
+  a { color: var(--cover); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid #e08a00; outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { line-height: 1.45; text-wrap: balance; word-break: auto-phrase; }
+  h1, h2 { font-family: var(--hand); font-weight: 600; }
   .wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-  .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 18px; }
-  .brand img { border-radius: 8px; }
-  .top .toc-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--g7); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; }
-  .head { background: linear-gradient(160deg,var(--g0),var(--g2)); padding: 40px 0 34px; }
-  .head h1 { font-size: clamp(28px,6vw,40px); margin: 0 0 10px; }
-  .head p { margin: 0 0 16px; }
-  .ver { color: var(--mut); font-size: 14px; }
-  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 10px 24px; border-radius: 999px; background: var(--g7); color: #fff; font-weight: 700; text-decoration: none; }
-  .toc { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .toc a { display: flex; align-items: center; min-height: 52px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; font-weight: 600; line-height: 1.4; }
-  @media (max-width: 600px) { .toc { grid-template-columns: 1fr; } }
-  section { padding: 40px 0 8px; }
-  section > h2 { font-size: 25px; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 3px solid var(--g7); }
-  h3 { font-size: 19px; margin: 30px 0 8px; color: var(--g8); }
+  .top { position: sticky; top: 0; z-index: 10; background: var(--cover); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 700; font-size: 19px; white-space: nowrap; }
+  .brand small { color: #c5dbd2; font-weight: 500; font-size: 12px; }
+  .top .go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #6c9888; border-radius: 6px; color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; }
+  .top .go:hover { background: var(--cover-d); }
+  .head { background: var(--cover); color: #fff; padding: 36px 0 48px; }
+  .head h1 { font-size: clamp(29px,6vw,42px); margin: 0 0 12px; }
+  .head p { margin: 0 0 16px; color: #dcebe4; }
   p { margin: 0 0 12px; }
   ol, ul { padding-left: 1.5em; margin: 0 0 14px; }
   li { margin-bottom: 8px; }
-  li::marker { color: var(--g7); font-weight: 700; }
-  .k { display: inline-block; background: var(--g1); border: 1px solid var(--g2); border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: .92em; line-height: 1.6; }
-  .box { background: var(--g0); border: 1px solid var(--g2); border-left: 6px solid var(--g7); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
-  .warn { background: var(--warm); border-color: #f2d9a6; border-left-color: #c77700; }
+  footer { background: var(--cover-d); color: #c0d5cc; font-size: 13px; padding: 26px 0; }
+  footer a { color: #fff; }
+  .head p.ver { color: #c5dbd2; font-size: 14px; margin: 0; }
+  .btn { display: inline-flex; align-items: center; min-height: 54px; padding: 10px 24px; border-radius: 8px; background: var(--lime); color: var(--cover-d); font-weight: 700; font-size: 16px; text-decoration: none; }
+  .btn:hover { background: #c9e650; }
+  .toc { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; border-top: 2px solid var(--cover); }
+  .toc li { margin: 0; border-bottom: 1px solid var(--rule); }
+  .toc a { display: flex; align-items: center; min-height: 54px; padding: 8px 0; text-decoration: none; font-weight: 700; line-height: 1.4; }
+  .toc a:hover { text-decoration: underline; }
+  @media (max-width: 600px) { .toc { grid-template-columns: 1fr; } }
+  section { padding: 60px 0 4px; }
+  section > h2 { font-size: clamp(25px,5vw,31px); margin: 0 0 18px; padding-bottom: 8px; border-bottom: 2px solid var(--cover); }
+  h3 { font-size: 19px; margin: 34px 0 8px; }
+  li::marker { color: var(--cover); font-weight: 700; }
+  .k { display: inline-block; background: var(--page); border: 1px solid var(--rule); border-radius: 5px; padding: 0 8px; font-weight: 700; font-size: .92em; line-height: 1.6; }
+  .box { background: var(--page); border-radius: 8px; padding: 16px 20px; margin: 18px 0; }
+  .warn { background: #ffedc7; }
   .box b:first-child { display: block; }
   .box p:last-child { margin: 0; }
-  dl { margin: 0 0 16px; border-top: 1px solid var(--line); }
-  dl > div { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 15em 1fr; gap: 2px 18px; }
-  dt { font-weight: 700; } dd { margin: 0; color: #38432f; }
+  dl { margin: 0 0 16px; border-top: 1px solid var(--rule); }
+  dl > div { padding: 13px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 15em 1fr; gap: 2px 18px; }
+  dt { font-weight: 700; } dd { margin: 0; color: #33463c; }
   @media (max-width: 640px) { dl > div { grid-template-columns: 1fr; } }
-  figure { margin: 20px auto; max-width: 260px; }
-  figure img { border: 1px solid var(--line); border-radius: 16px; }
-  figcaption { font-size: 14px; color: var(--mut); text-align: center; margin-top: 6px; line-height: 1.5; }
+  figure { margin: 24px auto; max-width: 260px; }
+  figure img { border: 1px solid var(--rule); border-radius: 14px; }
+  figcaption { font-size: 14px; color: var(--mut); text-align: center; margin-top: 8px; line-height: 1.5; }
   .pair { display: flex; justify-content: center; gap: 20px; }
-  .pair figure { margin: 20px 0; flex: 0 1 260px; }
-  .end { background: var(--g8); color: #fff; text-align: center; padding: 40px 0; margin-top: 40px; }
-  .end .btn { background: #fff; color: var(--g8); }
-  footer { background: var(--g9); color: #b9c9b2; font-size: 13px; padding: 24px 0; }
-  footer a { color: #e3eede; }
+  .pair figure { margin: 24px 0; flex: 0 1 260px; }
+  .end { background: var(--cover); color: #fff; padding: 52px 0; margin-top: 64px; }
   @page { size: A4; margin: 16mm 15mm 18mm; }
   @media print {
     body { font-size: 10.5pt; line-height: 1.7; }
@@ -71,7 +79,7 @@
     .wrap { max-width: none; padding: 0; }
     .head { padding: 18px 20px; }
     section { padding: 20px 0 0; }
-    section > h2 { font-size: 16pt; } h3 { font-size: 12.5pt; margin-top: 18px; }
+    section > h2 { font-size: 17pt; } h3 { font-size: 12.5pt; margin-top: 18px; }
     h2, h3 { break-after: avoid; }
     li, .box, dl > div, figure { break-inside: avoid; }
     dl > div { grid-template-columns: 13em 1fr; padding: 7px 0; }
@@ -82,8 +90,8 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="../"><img src="../img/icon-192.png" alt="" width="34" height="34">木録</a>
-  <a class="toc-link" href="#toc">目次</a>
+  <a class="brand" href="../"><img src="../img/morinote-192.png?v=2" alt="" width="36" height="36">morinote <small>もりのて</small></a>
+  <a class="go" href="#toc">目次</a>
 </div></header>
 
 <main>
